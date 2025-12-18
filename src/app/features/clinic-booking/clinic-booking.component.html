@@ -1,0 +1,16 @@
+<h2>Clinic Booking</h2>
+<input [(ngModel)]="chatInput" placeholder="Type your request" />
+<button (click)="handleChat()">Ask Agent</button>
+<p>{{ agentReply }}</p>
+<form [formGroup]="form">
+  <input formControlName="name" placeholder="Name" />
+  <input formControlName="phone" placeholder="Phone" />
+  <select formControlName="appointmentType">
+    <option value="">Select type</option>
+    <option value="dentist">Dentist</option>
+    <option value="gp">GP</option>
+    <option value="physio">Physio</option>
+  </select>
+  <input type="date" formControlName="appointmentDate" />
+  <button type="button" (click)="submit()">Book</button>
+</form>
