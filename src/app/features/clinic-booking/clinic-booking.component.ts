@@ -1,5 +1,10 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import {
+  FormBuilder,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+} from '@angular/forms';
 import { BookingService, UiAgentService } from '../../core';
 import { ClinicBookingForm } from './clinic-booking.form';
 import { CommonModule } from '@angular/common';
@@ -8,8 +13,8 @@ import { CommonModule } from '@angular/common';
   selector: 'app-clinic-booking',
   templateUrl: './clinic-booking.component.html',
   styleUrls: ['./clinic-booking.component.scss'],
-  imports:[CommonModule, ReactiveFormsModule, FormsModule],
-  standalone:true
+  imports: [CommonModule, ReactiveFormsModule, FormsModule],
+  standalone: true,
 })
 export class ClinicBookingComponent implements OnInit {
   fb = inject(FormBuilder);

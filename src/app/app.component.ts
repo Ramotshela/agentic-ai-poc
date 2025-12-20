@@ -1,13 +1,12 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { ClinicBookingComponent } from './features/clinic-booking/clinic-booking.component';
+import { AppComponents } from './app.imports';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, ClinicBookingComponent],
+  imports: [...AppComponents],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.scss'
+  styleUrl: './app.component.scss',
 })
 export class AppComponent {
   title = 'agentic-ai-web-poc';
