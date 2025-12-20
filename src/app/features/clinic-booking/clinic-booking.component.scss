@@ -1,0 +1,14 @@
+.chat {
+  margin: 1rem auto;
+  .message {
+    padding: 0.5rem 1rem;
+    border-radius: 1rem;
+    margin-bottom: 0.5rem;
+    background-color: #d1e7dd;
+    &.user {
+      background-color: #bee5eb;
+      align-self: flex-end;
+      text-align: right;
+    }
+  }
+}

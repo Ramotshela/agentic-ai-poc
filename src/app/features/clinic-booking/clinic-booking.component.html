@@ -98,7 +98,7 @@
           <div class="container">
             <div class="chat">
               @for (message of messages; track $index) {
-                <div class="message {{ message.from }}">
+                <div class="message border {{ message.from }}">
                   {{ message.text }}
                 </div>
               }
