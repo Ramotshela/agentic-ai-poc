@@ -40,7 +40,7 @@ export class ClinicBookingComponent implements OnInit {
   }
 
   submit(): void {
-    if (this.form.invalid) {
+    if (this.form.valid) {
       this.bookingService.createBooking(this.form.value).subscribe(() => {
         this.agentReply = 'Your booking has been submitted successfully.';
       });
