@@ -5,7 +5,10 @@ import { FormGroup } from '@angular/forms';
   providedIn: 'root',
 })
 export class AgentFollowUpService {
-  nextQuestion(form: FormGroup): string | null {
+  nextQuestion(
+    form: FormGroup,
+    fields: { field: string; value: string; confidence: number }[]
+  ): string | null {
     if (form.get('appointmentType')?.invalid) {
       return 'What type of appointment you would like to book? (e.g., dentist, GP).';
     }
@@ -18,8 +21,12 @@ export class AgentFollowUpService {
     if (form.get('phone')?.invalid) {
       return 'What is the best phone number to reach you on?';
     }
-    if (form.get('email')?.invalid) {
+    const emailField = fields.find((f) => f.field === 'email');
+    if (!form.get('email')?.value && !emailField) {
       return 'What email address should we use for confirmation?';
+    }
+    if (emailField && emailField.confidence < 0.75) {
+      return 'The email address provided seems invalid. Could you please provide a valid email?';
     }
     return null;
   }

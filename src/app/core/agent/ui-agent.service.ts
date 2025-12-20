@@ -34,16 +34,17 @@ export class UiAgentService {
   process(input: string, form: FormGroup): AgentResult {
     const intent = this.extractor.extract(input);
 
-    intent.fields.forEach((field) => {
-      if (field.confidence > 0.75) {
-        form.patchValue({ [field.field]: field.value });
+    intent.fields.forEach((f) => {
+      if (f.confidence > 0.75) {
+        form.patchValue({ [f.field]: f.value });
       }
     });
 
-    const next = this.followup.nextQuestion(form);
+    const next = this.followup.nextQuestion(form, intent.fields);
     return {
       reply: next ?? 'Everything looks good. Shall I confirm the booking?',
       autoSubmit: !next,
+      extracted: intent.fields
     };
   }
 }

@@ -24,9 +24,14 @@ export class IntentExtractorService {
       fields.push(this.buildExtraction('appointmentType', 'physio'));
     }
 
-    const emailMatch = input.match(/[^\s@]+@[^\s@]+\.[^\s@]+/);
-    if (emailMatch) {
-      fields.push(this.buildExtraction('email', emailMatch[0]));
+    const partialEmail = input.match(/\b([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+)\b/);
+    const fullEmail = input.match(
+      /\b([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})\b/
+    );
+    if (fullEmail) {
+      fields.push(this.buildExtraction('email', fullEmail[0]));
+    } else if (partialEmail) {
+      fields.push(this.buildExtraction('email', partialEmail[0]));
     }
 
     const phoneMatch = input.replace(/\s/g, '').match(/\+?\d{10,13}/);

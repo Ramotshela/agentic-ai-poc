@@ -19,7 +19,7 @@ export interface BookingIntentResult {
 }
 
 export interface FieldExtraction {
-  field: keyof any;
+  field: string;
   value: string;
   confidence: number;
 }
