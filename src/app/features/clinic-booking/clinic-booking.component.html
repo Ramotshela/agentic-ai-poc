@@ -9,11 +9,19 @@
     </div>
     <div class="col-md-8">
       <div class="container">
+        @if (agentReply) {
+        <div class="alert alert-success mb-3" role="alert">
+          {{ agentReply }}
+        </div>
+        }
         <form [formGroup]="form">
           <div class="row">
             <div class="col-md-6">
               <div class="form-group m-2">
-                <select formControlName="appointmentType" class="form-control dropdown">
+                <select
+                  formControlName="appointmentType"
+                  class="form-control dropdown"
+                >
                   <option value="">Select type</option>
                   <option value="dentist">Dentist</option>
                   <option value="gp">GP</option>
@@ -98,15 +106,15 @@
           <div class="container">
             <div class="chat">
               @for (message of messages; track $index) {
-                <div class="message border {{ message.from }}">
-                  {{ message.text }}
-                </div>
+              <div class="message border {{ message.from }}">
+                {{ message.text }}
+              </div>
               }
             </div>
           </div>
           <form>
             <div class="row">
-              <div class="col-md-8">
+              <div class="col-md-10">
                 <input
                   [(ngModel)]="chatInput"
                   type="text"
@@ -116,18 +124,17 @@
                   id="userRequestInput"
                 />
               </div>
-              <div class="col-md-4">
+              <div class="col-md-2">
                 <button
                   (click)="send()"
                   type="submit"
                   class="btn btn-primary w-100"
                 >
-                  Ask Agent
+                  Send
                 </button>
               </div>
             </div>
           </form>
-          <p>{{ agentReply }}</p>
         </div>
       </div>
     </div>

@@ -10,7 +10,7 @@ export class AgentFollowUpService {
       return 'What type of appointment you would like to book? (e.g., dentist, GP).';
     }
     if (form.get('appointmentDate')?.invalid) {
-      return 'What is your preferred appointment date?';
+      return 'What is your preferred appointment date? (YYYY-MM-DD).';
     }
     if (form.get('name')?.invalid) {
       return 'May I have your full name?';
