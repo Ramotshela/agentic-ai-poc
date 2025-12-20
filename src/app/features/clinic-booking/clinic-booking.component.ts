@@ -25,18 +25,32 @@ export class ClinicBookingComponent implements OnInit {
   chatInput = '';
   agentReply = '';
 
+  messages: { from: 'user' | 'agent'; text: string }[] = [];
+
   constructor() {
     this.form = ClinicBookingForm(this.fb);
   }
 
   ngOnInit() {}
 
-  handleChat(): void {
-    this.agentService
-      .handleUserinput(this.chatInput, this.form)
-      .subscribe((result) => {
-        this.agentReply = result.reply;
+  send(): void {
+    if (!this.chatInput.trim()) {
+      return;
+    }
+
+    this.messages.push({ from: 'user', text: this.chatInput });
+
+    const result = this.agentService.process(this.chatInput, this.form);
+
+    this.messages.push({ from: 'agent', text: result.reply });
+
+    if (result.autoSubmit) {
+      this.messages.push({
+        from: 'agent',
+        text: '✅ Booking ready to submit.',
       });
+    }
+    this.chatInput = '';
   }
 
   submit(): void {
