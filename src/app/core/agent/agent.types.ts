@@ -27,3 +27,8 @@ export interface FieldExtraction {
 export interface IntentResult {
   fields: FieldExtraction[];
 }
+
+export interface AgentReply {
+reply: string;
+completed: boolean;
+}

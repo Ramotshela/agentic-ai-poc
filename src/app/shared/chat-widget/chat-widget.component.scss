@@ -1,0 +1,31 @@
+.chat-launcher {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #1976d2;
+  color: white;
+  border-radius: 50%;
+  padding: 16px;
+  cursor: pointer;
+}
+
+.chat-panel {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 300px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.messages {
+  max-height: 250px;
+  overflow: auto;
+  padding: 10px;
+}
+
+.user {
+  text-align: right;
+  font-weight: bold;
+}

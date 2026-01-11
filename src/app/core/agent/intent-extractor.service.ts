@@ -59,6 +59,15 @@ export class IntentExtractorService {
         )
       );
     }
+    
+    if (/show|view|get.*booking/i.test(input)) {
+      fields.push({
+        field: 'intent',
+        value: 'view_bookings',
+        confidence: 0.95,
+      });
+    }
+
     return {
       fields,
     };

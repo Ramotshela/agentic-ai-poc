@@ -1,0 +1,14 @@
+<div class="chat-launcher" (click)="toggle()">🤖</div>
+
+<div class="chat-panel" *ngIf="open">
+  <div class="messages">
+    <div *ngFor="let m of messages" [class.user]="m.from === 'user'">
+      {{ m.text }}
+    </div>
+  </div>
+  <input
+    [(ngModel)]="input"
+    placeholder="Ask me anything..."
+    (keyup.enter)="send()"
+  />
+</div>
