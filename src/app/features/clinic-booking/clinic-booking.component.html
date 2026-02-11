@@ -105,11 +105,11 @@
         <div class="row mb-3">
           <div class="container">
             <div class="chat">
-              @for (message of messages; track $index) {
-              <div class="message border {{ message.from }}">
-                {{ message.text }}
+              <!-- @for (message of messages; track $index) { -->
+              <div class="message border">
+                {{ text }}
               </div>
-              }
+              <!-- } -->
             </div>
           </div>
           <form>
@@ -126,7 +126,7 @@
               </div>
               <div class="col-md-2">
                 <button
-                  (click)="send()"
+                  (click)=" sending()"
                   type="submit"
                   class="btn btn-primary w-100"
                 >

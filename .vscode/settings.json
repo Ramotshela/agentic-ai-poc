@@ -1,0 +1,7 @@
+{
+  "exportall.config.relExclusion": ["/src/app/models/registeredform.model.ts"],
+  "exportall.config.folderListener": [
+    "/src/app/core/agent/form-registry",
+    "/src/app/core/agent"
+  ]
+}

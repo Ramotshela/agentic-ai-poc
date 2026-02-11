@@ -2,14 +2,17 @@ import express from 'express';
 import bodyParser from 'body-parser';
 import cors from 'cors';
 import { bookingsDb, Booking } from './storage';
+import dotenv from 'dotenv';
+dotenv.config();
 
+const assistantRoute = require('./routes/assistant.route.ts');
 const app = express();
 app.use(cors());
 app.use(bodyParser.json());
 
 // Health
 app.get('/health', (_req, res) => res.json({ ok: true }));
-
+app.use('/api/assistant', assistantRoute);
 // Create booking
 app.post('/bookings', (req, res) => {
   const payload = req.body as Partial<Booking>;

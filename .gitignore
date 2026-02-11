@@ -44,3 +44,6 @@ Thumbs.db
 # Backend files
 backend/node_modules
 backend/package-lock.json
+
+# Environment variables
+.env
